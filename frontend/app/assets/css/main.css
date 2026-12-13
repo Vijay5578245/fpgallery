@@ -1,0 +1,181 @@
+@import "tailwindcss";
+
+/*
+ * One system for the whole site.
+ * Type: the platform sans (SF on Apple devices, Inter elsewhere) for everything
+ * you look at; a serif only for long reading in articles.
+ * Colour: near-black ink, two greys, hairlines, and white paper. Each space's
+ * accent (lib/gallery/config.ts) is the only colour, used sparingly.
+ * Shape: one corner radius per size of thing (see --radius-*).
+ */
+@theme {
+  --font-sans: -apple-system, BlinkMacSystemFont, "Inter", "Helvetica Neue", Arial, sans-serif;
+  --font-serif: "Source Serif 4", ui-serif, Georgia, serif;
+  --font-mono: ui-monospace, "SF Mono", Menlo, monospace;
+
+  --color-paper: #ffffff;
+  --color-fill: #f5f5f7;
+  --color-ink: #1d1d1f;
+  --color-mute: #6e6e73;
+  --color-faint: #86868b;
+  --color-rule: #d2d2d7;
+  --color-link: #0066cc;
+  --color-danger: #d70015;
+
+  --radius-tile: 24px;
+  --radius-card: 18px;
+}
+
+/* The browser's own surfaces, in the site's colours. */
+::selection {
+  background: rgb(0 102 204 / 0.18);
+}
+:focus-visible {
+  outline: 2px solid var(--color-link);
+  outline-offset: 3px;
+}
+html {
+  scrollbar-color: var(--color-rule) transparent;
+  scrollbar-width: thin;
+  color-scheme: light;
+}
+
+html,
+body {
+  background: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  font-size: 17px;
+  line-height: 1.47;
+  letter-spacing: -0.011em;
+  -webkit-font-smoothing: antialiased;
+  font-optical-sizing: auto;
+}
+
+/*
+ * Type scale. Bigger type gets tighter tracking and leading, small type looser,
+ * the way SF's optical sizes behave.
+ */
+.t-hero {
+  font-size: clamp(2.5rem, 4.6vw, 4.5rem);
+  font-weight: 600;
+  line-height: 1.05;
+  letter-spacing: -0.035em;
+}
+.t-title {
+  font-size: clamp(2rem, 3.4vw, 3.25rem);
+  font-weight: 600;
+  line-height: 1.08;
+  letter-spacing: -0.03em;
+}
+.t-headline {
+  font-size: 1.5rem;
+  font-weight: 600;
+  line-height: 1.17;
+  letter-spacing: -0.02em;
+}
+.t-lead {
+  font-size: 1.3125rem;
+  font-weight: 400;
+  line-height: 1.38;
+  letter-spacing: -0.016em;
+}
+.t-small {
+  font-size: 0.875rem;
+  line-height: 1.43;
+  letter-spacing: -0.006em;
+}
+
+/* Text that slides up from behind a mask (animated with GSAP). */
+.mask-line {
+  display: block;
+  overflow: hidden;
+}
+.mask-line > span {
+  display: inline-block;
+}
+
+/* Long-form concept writing: serif, comfortable measure and leading. */
+.prose-fp {
+  font-family: var(--font-serif);
+  font-size: 1.1875rem;
+  line-height: 1.65;
+  letter-spacing: 0;
+}
+.prose-fp h2 {
+  font-family: var(--font-sans);
+  font-size: 1.75rem;
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: -0.025em;
+  margin: 2.75rem 0 0.75rem;
+}
+.prose-fp p,
+.prose-fp ul,
+.prose-fp ol {
+  margin: 0 0 1.15rem;
+}
+.prose-fp ul {
+  list-style: disc;
+  padding-left: 1.25rem;
+}
+.prose-fp ol {
+  list-style: decimal;
+  padding-left: 1.25rem;
+}
+.prose-fp li {
+  margin-bottom: 0.4rem;
+}
+.prose-fp a {
+  color: var(--color-link);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.prose-fp strong {
+  font-weight: 600;
+}
+.prose-fp .katex-display {
+  margin: 1.25rem 0;
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 0.25rem 0;
+}
+
+/* Scene control row (sliders, chips) above a picture. */
+.scene-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 1.5rem;
+  padding: 1rem 1.25rem 0;
+}
+@media (min-width: 640px) {
+  .scene-controls { padding: 1rem 1.75rem 0; }
+}
+.scene-readout {
+  font-size: 13px;
+  color: var(--color-mute, #6e6e73);
+  font-variant-numeric: tabular-nums;
+}
+.scene-readout b { color: var(--color-ink, #1d1d1f); font-weight: 600; }
+/* SVG labels in scenes */
+.scene svg text { font-family: var(--font-sans, Inter, system-ui, sans-serif); }
+.scene svg .lbl { font-size: 13px; }
+.scene svg .lbl:not([fill]) { fill: #6e6e73; }
+.scene svg .val { font-size: 13px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.scene svg .big { font-size: 22px; font-weight: 600; font-variant-numeric: tabular-nums; }
+/* Accent action button inside a scene (Roll, Run again, …). */
+.kit-btn { height: 2rem; padding: 0 1rem; border-radius: 999px; font-size: 0.875rem; font-weight: 600; background: var(--accent); color: white; transition: filter 0.15s; }
+.kit-btn:hover { filter: brightness(1.08); }
+.kit-btn.ghost { background: var(--color-fill, #f5f5f7); color: var(--color-ink, #1d1d1f); }
+/* Labels floating in 3D scenes (lib/scenes/stage3d.ts). */
+.scene3d-label { font-family: var(--font-sans); white-space: nowrap; }
+.scene3d-label.axis { font-size: 13px; color: #6e6e73; }
+.scene3d-label.tick { font-size: 12px; color: #86868b; }
+.scene3d-label.note { font-size: 12px; font-weight: 600; color: var(--accent); transition: opacity 0.4s; }
+.scene3d-label.wall { font-size: 13px; font-weight: 600; color: #1d1d1f; transition: opacity 0.2s; }
+.scene3d-label.amber { font-size: 12px; font-weight: 600; color: #d97706; }
+.scene3d-label.rose { font-size: 12px; font-weight: 600; color: #e11d48; }
+/* White halo so labels stay readable where they cross curves. */
+.scene svg text.lbl, .scene svg text.val, .scene svg text.big { paint-order: stroke; stroke: #fff; stroke-width: 4px; stroke-linejoin: round; }
+.scene svg text[fill="white"] { stroke: none; }

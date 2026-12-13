@@ -1,0 +1,27 @@
+# Secrets
+.env
+!.env.example
+
+# Python
+.venv/
+__pycache__/
+.pytest_cache/
+backend/.cache/
+
+# Node / Nuxt
+node_modules/
+.nuxt/
+.output/
+.data/
+.nitro/
+.cache/
+dist/
+
+# OS / editors
+.DS_Store
+.idea/
+.vscode/
+*.log
+
+# Private reference screenshots (other sites, my own browser)
+docs/reference/
